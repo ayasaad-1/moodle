@@ -26,6 +26,7 @@
 
 import {useDiscussionList} from '@moodle/lms/mod_forum/discussionlist/useDiscussionList';
 import type {DiscussionListQuery} from '@moodle/lms/mod_forum/discussionlist/useDiscussionList';
+import {useForumTypeWording} from '@moodle/lms/mod_forum/discussionlist/useForumTypeWording';
 import DiscussionCard from '@moodle/lms/mod_forum/discussionlist/components/DiscussionCard';
 import EmptyState from '@moodle/lms/mod_forum/discussionlist/components/EmptyState';
 import ErrorState from '@moodle/lms/mod_forum/discussionlist/components/ErrorState';
@@ -67,13 +68,14 @@ export type DiscussionListProps = {
  *
  * @param props Component props.
  * @param props.forumId The forum instance id.
+ * @param props.type The forum type, used only to pick the wording.
  * @param props.sortOrder The initial sort order.
  * @param props.page The initial page.
  * @param props.perPage The number of discussions per page.
  * @param props.groupId The initial group id.
  * @returns The list root element.
  */
-export default function DiscussionList({forumId, sortOrder, page, perPage, groupId}: DiscussionListProps) {
+export default function DiscussionList({forumId, type, sortOrder, page, perPage, groupId}: DiscussionListProps) {
     const initialQuery: DiscussionListQuery = {sortOrder, page, perPage};
     // An explicit 0 asks the route for all participants, which it refuses to users who cannot see them. Without a
     // group id the route uses the current group, the same group the page shows.
@@ -82,6 +84,7 @@ export default function DiscussionList({forumId, sortOrder, page, perPage, group
     }
 
     const {error, items, data} = useDiscussionList(forumId, initialQuery);
+    const {emptyMessage} = useForumTypeWording(type);
 
     if (error) {
         return (
@@ -104,7 +107,8 @@ export default function DiscussionList({forumId, sortOrder, page, perPage, group
     return (
         <div className='mod_forum-discussionlist'>
             <Notices notices={data.notices} />
-            {items.length === 0 && <EmptyState />}
+            {/* An empty message renders nothing until the string loads, so the general wording never flashes first. */}
+            {items.length === 0 && <EmptyState message={emptyMessage} />}
             {items.length > 0 && (
                 <div className='mod_forum-discussionlist-container'>
                     <ListHeader />

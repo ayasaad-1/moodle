@@ -38,6 +38,10 @@ jest.mock('@moodle/lms/mod_forum/discussionlist/useDiscussionList', () => ({
     useDiscussionList: (...args: unknown[]) => mockUseDiscussionList(...args),
 }));
 
+jest.mock('@moodle/lms/mod_forum/discussionlist/useForumTypeWording', () => ({
+    useForumTypeWording: (type: string) => ({emptyMessage: `Empty ${type} forum`}),
+}));
+
 jest.mock('@moodle/lms/mod_forum/discussionlist/components/DiscussionCard', () => ({
     __esModule: true,
     'default': ({summary, tracked}: {summary: DiscussionSummary; tracked: boolean}) => (
@@ -50,7 +54,7 @@ jest.mock('@moodle/lms/mod_forum/discussionlist/components/LoadingState', () => 
 }));
 jest.mock('@moodle/lms/mod_forum/discussionlist/components/EmptyState', () => ({
     __esModule: true,
-    'default': () => <div data-testid='empty' />,
+    'default': ({message}: {message?: string}) => <div data-testid='empty'>{message}</div>,
 }));
 jest.mock('@moodle/lms/mod_forum/discussionlist/components/ErrorState', () => ({
     __esModule: true,
@@ -163,6 +167,13 @@ describe('mod_forum/discussionlist/DiscussionList', () => {
         expect(screen.getByTestId('notices')).toHaveAttribute('data-count', '1');
         expect(screen.getByTestId('empty')).toBeInTheDocument();
         expect(screen.queryByRole('list')).not.toBeInTheDocument();
+    });
+
+    it.each(['general', 'eachuser', 'qanda', 'news'])('gives the empty state the wording of a %s forum', type => {
+        setHookState({data: makeResponse([])});
+        render(<DiscussionList {...PROPS} type={type} />);
+
+        expect(screen.getByTestId('empty')).toHaveTextContent(`Empty ${type} forum`);
     });
 
     it('shows the notices, the header and one list item per discussion when loaded', () => {

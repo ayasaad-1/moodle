@@ -12,37 +12,39 @@ import { jsxDEV } from "react/jsx-dev-runtime";
  * @license    http://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 import { useDiscussionList } from "@moodle/lms/mod_forum/discussionlist/useDiscussionList";
+import { useForumTypeWording } from "@moodle/lms/mod_forum/discussionlist/useForumTypeWording";
 import DiscussionCard from "@moodle/lms/mod_forum/discussionlist/components/DiscussionCard";
 import EmptyState from "@moodle/lms/mod_forum/discussionlist/components/EmptyState";
 import ErrorState from "@moodle/lms/mod_forum/discussionlist/components/ErrorState";
 import ListHeader from "@moodle/lms/mod_forum/discussionlist/components/ListHeader";
 import LoadingState from "@moodle/lms/mod_forum/discussionlist/components/LoadingState";
 import Notices from "@moodle/lms/mod_forum/discussionlist/components/Notices";
-function DiscussionList({ forumId, sortOrder, page, perPage, groupId }) {
+function DiscussionList({ forumId, type, sortOrder, page, perPage, groupId }) {
   const initialQuery = { sortOrder, page, perPage };
   if (groupId > 0) {
     initialQuery.groupId = groupId;
   }
   const { error, items, data } = useDiscussionList(forumId, initialQuery);
+  const { emptyMessage } = useForumTypeWording(type);
   if (error) {
     return /* @__PURE__ */ jsxDEV("div", { className: "mod_forum-discussionlist", children: /* @__PURE__ */ jsxDEV(ErrorState, {}, void 0, false, {
       fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-      lineNumber: 89,
+      lineNumber: 92,
       columnNumber: 17
     }, this) }, void 0, false, {
       fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-      lineNumber: 88,
+      lineNumber: 91,
       columnNumber: 13
     }, this);
   }
   if (!data) {
     return /* @__PURE__ */ jsxDEV("div", { className: "mod_forum-discussionlist", children: /* @__PURE__ */ jsxDEV(LoadingState, {}, void 0, false, {
       fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-      lineNumber: 97,
+      lineNumber: 100,
       columnNumber: 17
     }, this) }, void 0, false, {
       fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-      lineNumber: 96,
+      lineNumber: 99,
       columnNumber: 13
     }, this);
   }
@@ -50,41 +52,41 @@ function DiscussionList({ forumId, sortOrder, page, perPage, groupId }) {
   return /* @__PURE__ */ jsxDEV("div", { className: "mod_forum-discussionlist", children: [
     /* @__PURE__ */ jsxDEV(Notices, { notices: data.notices }, void 0, false, {
       fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-      lineNumber: 106,
+      lineNumber: 109,
       columnNumber: 13
     }, this),
-    items.length === 0 && /* @__PURE__ */ jsxDEV(EmptyState, {}, void 0, false, {
+    items.length === 0 && /* @__PURE__ */ jsxDEV(EmptyState, { message: emptyMessage }, void 0, false, {
       fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-      lineNumber: 107,
+      lineNumber: 111,
       columnNumber: 36
     }, this),
     items.length > 0 && /* @__PURE__ */ jsxDEV("div", { className: "mod_forum-discussionlist-container", children: [
       /* @__PURE__ */ jsxDEV(ListHeader, {}, void 0, false, {
         fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-        lineNumber: 110,
+        lineNumber: 114,
         columnNumber: 21
       }, this),
       /* @__PURE__ */ jsxDEV("ul", { className: "mod_forum-discussionlist-items", role: "list", children: items.map((summary) => /* @__PURE__ */ jsxDEV("li", { className: "mod_forum-discussionlist-item", children: /* @__PURE__ */ jsxDEV(DiscussionCard, { summary, tracked }, void 0, false, {
         fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-        lineNumber: 115,
+        lineNumber: 119,
         columnNumber: 33
       }, this) }, summary.id, false, {
         fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-        lineNumber: 114,
+        lineNumber: 118,
         columnNumber: 29
       }, this)) }, void 0, false, {
         fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-        lineNumber: 112,
+        lineNumber: 116,
         columnNumber: 21
       }, this)
     ] }, void 0, true, {
       fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-      lineNumber: 109,
+      lineNumber: 113,
       columnNumber: 17
     }, this)
   ] }, void 0, true, {
     fileName: "public/mod/forum/js/esm/src/discussionlist/DiscussionList.tsx",
-    lineNumber: 105,
+    lineNumber: 108,
     columnNumber: 9
   }, this);
 }
